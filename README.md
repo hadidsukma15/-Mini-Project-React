@@ -123,3 +123,18 @@ src/
 ├── App.jsx
 └── main.jsx
 ```
+
+## Repository
+
+Link repository GitHub: _isi dengan URL repository project kamu sebelum
+dikumpulkan._
+
+## Catatan
+
+- DummyJSON adalah API simulasi, jadi operasi create, update, dan delete tidak
+  benar-benar mengubah data di server. Perubahan langsung ditampilkan pada state
+  aplikasi.
+- Register memakai endpoint `POST /users/add`. Karena DummyJSON tidak
+  mempersistensi user baru, kredensial hasil register disimpan di `localStorage`
+  agar bisa dipakai login pada sesi yang sama.
+- Data user yang ditampilkan dibatasi 50 user, dengan 8 user per halaman.
