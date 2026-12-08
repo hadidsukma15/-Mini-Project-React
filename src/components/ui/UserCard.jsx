@@ -20,7 +20,7 @@ function UserCard({ user, detailTo }) {
   const fullName = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim()
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-[#e7e7e3] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#d8d9d3] hover:shadow-[0_12px_24px_rgba(28,32,40,0.06)]">
+    <article className="flex flex-col rounded-lg border border-[#e7e7e3] bg-white p-4 transition hover:-translate-y-0.5 hover:border-[#d8d9d3] hover:shadow-[0_12px_24px_rgba(28,32,40,0.06)]">
       <div className="flex items-start gap-3">
         {user.image ? (
           <img
