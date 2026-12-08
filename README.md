@@ -89,9 +89,6 @@ Project ini siap dideploy ke Netlify sebagai situs statis.
   rute seperti `/dashboard`, `/login`, dan `/users/:id` tetap bisa dibuka
   langsung atau di-refresh tanpa 404.
 
-Langkah singkat: hubungkan repository GitHub ke Netlify, set environment
-variable di menu **Site settings → Environment variables**, lalu deploy.
-
 ## Endpoint API yang Digunakan
 
 Base URL: `VITE_API_BASE_URL` (default `https://dummyjson.com`)
@@ -142,14 +139,4 @@ src/
 ## Repository & Live Demo
 
 - Repository GitHub: https://github.com/hadidsukma15/-Mini-Project-React
-- Deployment (Netlify): _isi dengan URL deployment Netlify kamu_
-
-## Catatan
-
-- DummyJSON adalah API simulasi, jadi operasi create, update, dan delete tidak
-  benar-benar mengubah data di server. Perubahan langsung ditampilkan pada state
-  aplikasi.
-- Register memakai endpoint `POST /users/add`. Karena DummyJSON tidak
-  mempersistensi user baru, kredensial hasil register disimpan di `localStorage`
-  agar bisa dipakai login pada sesi yang sama.
-- Data user yang ditampilkan dibatasi 50 user, dengan 8 user per halaman.
+- Deployment (Netlify): (https://mini-project-react-sr.netlify.app/)
