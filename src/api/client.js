@@ -1,4 +1,7 @@
-export const BASE_URL = 'https://dummyjson.com'
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://dummyjson.com'
+
+export const BASE_URL = API_BASE_URL
 
 export async function request(path, { method = 'GET', body, token, signal } = {}) {
   const headers = {}

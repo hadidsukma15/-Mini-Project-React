@@ -23,5 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# Environment variables (jangan commit nilai rahasia)
+.env
+.env.*
+!.env.example
+
 # Assignment brief
 *.docx

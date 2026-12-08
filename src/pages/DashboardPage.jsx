@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useUsers } from '../hooks/useUsers'
@@ -65,6 +65,13 @@ function DashboardPage() {
   const [submitting, setSubmitting] = useState(false)
   const [notice, setNotice] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
+  const formRef = useRef(null)
+
+  useEffect(() => {
+    if (formState) {
+      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [formState])
 
   function openCreateForm() {
     setNotice(null)
@@ -181,8 +188,8 @@ function DashboardPage() {
       )}
 
       {formState && (
-        <div className="mt-5">
-          <div className="mb-2 flex items-center justify-between">
+        <div ref={formRef} className="mt-5 scroll-mt-24">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
             <h2 className="text-sm font-extrabold text-[#15181c]">
               {formState.mode === 'create' ? 'Tambah Siswa Baru' : 'Edit Data Siswa'}
             </h2>
@@ -219,8 +226,8 @@ function DashboardPage() {
         </Alert>
       ) : (
         <>
-          <div className="mt-3 hidden overflow-hidden rounded-lg border border-[#e7e7e3] bg-white md:block">
-            <table className="w-full border-collapse text-left">
+          <div className="mt-3 hidden overflow-x-auto rounded-lg border border-[#e7e7e3] bg-white md:block">
+            <table className="w-full min-w-[640px] border-collapse text-left">
               <thead className="bg-[#f6f7f3]">
                 <tr className="text-[10.5px] uppercase tracking-wide text-[#7d828a]">
                   <th className="px-4 py-2.5 font-bold">Siswa</th>
@@ -298,11 +305,11 @@ function DashboardPage() {
             {users.map((row) => (
               <div key={row.id} className="space-y-2">
                 <UserCard user={row} detailTo={`/dashboard/users/${row.id}`} />
-                <div className="flex gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="flex-1"
+                    className="min-h-11 w-full"
                     onClick={() => openEditForm(row)}
                   >
                     Edit
@@ -310,7 +317,7 @@ function DashboardPage() {
                   <Button
                     variant="danger"
                     size="sm"
-                    className="flex-1"
+                    className="min-h-11 w-full"
                     onClick={() => setDeleteTarget(row)}
                   >
                     Hapus
@@ -333,7 +340,7 @@ function DashboardPage() {
 
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-5">
-          <div className="w-full max-w-[380px] rounded-lg bg-white p-5 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-[380px] overflow-y-auto rounded-lg bg-white p-5 shadow-xl">
             <h2 className="text-sm font-extrabold text-[#15181c]">
               Hapus data siswa?
             </h2>
@@ -341,10 +348,11 @@ function DashboardPage() {
               Data <span className="font-bold">{deleteTarget.firstName} {deleteTarget.lastName}</span>{' '}
               akan dihapus dari daftar. Tindakan ini memanggil endpoint DELETE.
             </p>
-            <div className="mt-4 flex justify-end gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-2">
               <Button
                 variant="outline"
                 size="sm"
+                className="min-h-11 w-full"
                 onClick={() => setDeleteTarget(null)}
                 disabled={submitting}
               >
@@ -353,6 +361,7 @@ function DashboardPage() {
               <Button
                 variant="danger"
                 size="sm"
+                className="min-h-11 w-full"
                 onClick={confirmDelete}
                 disabled={submitting}
               >

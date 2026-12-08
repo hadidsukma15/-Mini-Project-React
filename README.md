@@ -64,6 +64,7 @@ Akun hasil register juga dapat langsung dipakai login (disimpan pada
 
 ```bash
 npm install
+cp .env.example .env   # sesuaikan VITE_API_BASE_URL bila perlu
 npm run dev
 ```
 
@@ -77,9 +78,23 @@ npm run preview   # preview hasil build
 npm run lint      # menjalankan Oxlint
 ```
 
+## Deployment (Netlify)
+
+Project ini siap dideploy ke Netlify sebagai situs statis.
+
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+- **Environment variable:** `VITE_API_BASE_URL` (contoh: `https://dummyjson.com`)
+- **SPA routing:** `public/_redirects` dan `netlify.toml` sudah disiapkan agar
+  rute seperti `/dashboard`, `/login`, dan `/users/:id` tetap bisa dibuka
+  langsung atau di-refresh tanpa 404.
+
+Langkah singkat: hubungkan repository GitHub ke Netlify, set environment
+variable di menu **Site settings → Environment variables**, lalu deploy.
+
 ## Endpoint API yang Digunakan
 
-Base URL: `https://dummyjson.com`
+Base URL: `VITE_API_BASE_URL` (default `https://dummyjson.com`)
 
 - `GET /users?limit=8&skip=0` — daftar user dengan pagination.
 - `GET /users/:id` — detail user.
@@ -124,10 +139,10 @@ src/
 └── main.jsx
 ```
 
-## Repository
+## Repository & Live Demo
 
-Link repository GitHub: _isi dengan URL repository project kamu sebelum
-dikumpulkan._
+- Repository GitHub: https://github.com/hadidsukma15/-Mini-Project-React
+- Deployment (Netlify): _isi dengan URL deployment Netlify kamu_
 
 ## Catatan
 
