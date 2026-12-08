@@ -1,7 +1,15 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || 'https://dummyjson.com'
+const DEFAULT_API_BASE_URL = 'https://dummyjson.com'
 
-export const BASE_URL = API_BASE_URL
+function resolveBaseUrl(rawValue) {
+  if (!rawValue) return DEFAULT_API_BASE_URL
+
+  const match = String(rawValue).trim().match(/https?:\/\/[^\s)\]]+/i)
+  if (!match) return DEFAULT_API_BASE_URL
+
+  return match[0].replace(/\/$/, '')
+}
+
+export const BASE_URL = resolveBaseUrl(import.meta.env.VITE_API_BASE_URL)
 
 export async function request(path, { method = 'GET', body, token, signal } = {}) {
   const headers = {}
