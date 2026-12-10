@@ -1,12 +1,6 @@
 import { Link } from 'react-router-dom'
 import { LogoMark } from './icons'
 
-const footerLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Students', to: '/#students' },
-  { label: 'Login', to: '/login' },
-]
-
 function Footer() {
   return (
     <footer className="mt-[54px] border-t border-[#e7e7e3] pb-[34px] pt-[26px]">
@@ -19,18 +13,6 @@ function Footer() {
             <LogoMark className="h-[15px] w-[15px] flex-none" />
             <span>DibiEdu</span>
           </Link>
-
-          <nav className="flex items-center gap-5" aria-label="Navigasi footer">
-            {footerLinks.map((link) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                className="text-[11px] text-[#4f5560] transition-colors hover:text-[#3b5df5]"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
         </div>
 
         <p className="mt-4 text-[11px] text-[#7d828a]">
