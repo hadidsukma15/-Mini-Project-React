@@ -1,14 +1,17 @@
+import { lazy, Suspense } from 'react'
 import { Outlet, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import ScrollManager from './components/ScrollManager'
 import ProtectedRoute from './components/ProtectedRoute'
 import HomePage from './pages/HomePage'
-import LoginPage from './pages/LoginPage'
-import RegisterPage from './pages/RegisterPage'
-import DashboardPage from './pages/DashboardPage'
-import UserDetailPage from './pages/UserDetailPage'
-import NotFoundPage from './pages/NotFoundPage'
-import ChatWidget from './components/ChatWidget'
+import { LoadingBlock } from './components/ui/Spinner'
+
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage'))
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const UserDetailPage = lazy(() => import('./pages/UserDetailPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+const ChatWidget = lazy(() => import('./components/ChatWidget'))
 
 function Layout() {
   return (
@@ -25,7 +28,14 @@ function App() {
   return (
     <>
       <ScrollManager />
-      <Routes>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-[1096px] px-8 py-10 max-[860px]:px-5">
+            <LoadingBlock message="Memuat halaman…" />
+          </div>
+        }
+      >
+        <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="users/:id" element={<UserDetailPage />} />
@@ -53,7 +63,8 @@ function App() {
           />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
-      </Routes>
+        </Routes>
+      </Suspense>
     </>
   )
 }

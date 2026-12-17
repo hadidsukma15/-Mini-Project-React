@@ -10,7 +10,6 @@ import { LoadingBlock } from '../components/ui/Spinner'
 import Alert from '../components/ui/Alert'
 import Button from '../components/ui/Button'
 import ChatWidget from '../components/ChatWidget'
-import { Chat } from '@google/genai'
 
 function getInitialFormValues(user) {
   if (!user) return undefined
