@@ -1,6 +1,5 @@
 import { Outlet, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
-import Footer from './components/Footer'
 import ScrollManager from './components/ScrollManager'
 import ProtectedRoute from './components/ProtectedRoute'
 import HomePage from './pages/HomePage'
@@ -9,6 +8,7 @@ import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import UserDetailPage from './pages/UserDetailPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ChatWidget from './components/ChatWidget'
 
 function Layout() {
   return (
@@ -17,7 +17,6 @@ function Layout() {
       <main className="flex-1 pb-2">
         <Outlet />
       </main>
-      <Footer />
     </div>
   )
 }
@@ -37,6 +36,7 @@ function App() {
             element={
               <ProtectedRoute>
                 <DashboardPage />
+                <ChatWidget />
               </ProtectedRoute>
             }
           />

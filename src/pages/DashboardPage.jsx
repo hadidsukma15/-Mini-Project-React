@@ -9,6 +9,8 @@ import Pagination from '../components/ui/Pagination'
 import { LoadingBlock } from '../components/ui/Spinner'
 import Alert from '../components/ui/Alert'
 import Button from '../components/ui/Button'
+import ChatWidget from '../components/ChatWidget'
+import { Chat } from '@google/genai'
 
 function getInitialFormValues(user) {
   if (!user) return undefined
@@ -33,7 +35,7 @@ function Avatar({ user }) {
     return (
       <img
         src={user.image}
-        alt={user.firstName}
+        alt={`${user.firstName} ${user.lastName}`}
         className="h-9 w-9 flex-none rounded-full border border-[#e7e7e3] object-cover"
       />
     )
@@ -275,6 +277,7 @@ function DashboardPage() {
                         </Link>
                         <button
                           type="button"
+                          aria-label={`Edit data ${row.firstName} ${row.lastName}`}
                           className="rounded px-2 py-1 text-[11px] font-bold text-[#9a6400] hover:bg-[#fdf1d8]"
                           onClick={() => openEditForm(row)}
                         >
@@ -282,6 +285,7 @@ function DashboardPage() {
                         </button>
                         <button
                           type="button"
+                          aria-label={`Delete data ${row.firstName} ${row.lastName}`}
                           className="rounded px-2 py-1 text-[11px] font-bold text-[#dc2626] hover:bg-[#fdf1f1]"
                           onClick={() => setDeleteTarget(row)}
                         >
@@ -337,11 +341,16 @@ function DashboardPage() {
           disabled={loading || submitting}
         />
       </div>
+      
+      <ChatWidget/>
 
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-5">
-          <div className="max-h-[90vh] w-full max-w-[380px] overflow-y-auto rounded-lg bg-white p-5 shadow-xl">
-            <h2 className="text-sm font-extrabold text-[#15181c]">
+          <div  role="dialog"
+                aria-modal="true"
+                aria-labelledby="delete-dialog-title" 
+                className="max-h-[90vh] w-full max-w-[380px] overflow-y-auto rounded-lg bg-white p-5 shadow-xl">
+            <h2 id="delete-dialog-title" className="text-sm font-extrabold text-[#15181c]">
               Hapus data siswa?
             </h2>
             <p className="mt-1.5 text-[12px] leading-relaxed text-[#6d7279]">
