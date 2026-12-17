@@ -11,20 +11,20 @@
 
 ### Identitas dan lingkungan pengukuran
 
-| Item | Nilai |
-| --- | --- |
-| Commit awal | [`77547b8`](https://github.com/hadidsukma15/-Mini-Project-React/commit/77547b8) — `chore: baseline state before performance optimization` |
-| Commit akhir (kode) | [`ce23942`](https://github.com/hadidsukma15/-Mini-Project-React/commit/ce23942) — `perf: lazy-load non-home routes and remove unused genai import` |
+| Item                | Nilai                                                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Commit awal         | [`77547b8`](https://github.com/hadidsukma15/-Mini-Project-React/commit/77547b8) — `chore: baseline state before performance optimization`              |
+| Commit akhir (kode) | [`ce23942`](https://github.com/hadidsukma15/-Mini-Project-React/commit/ce23942) — `perf: lazy-load non-home routes and remove unused genai import`     |
 | Isi commit baseline | Kondisi project sebelum optimasi, termasuk fitur ChatWidget + `server/` yang sudah ada. Diff optimasi dapat dilihat dengan `git diff 77547b8 ce23942`. |
-| Build | `npm run build` (Vite 8.3.8) |
-| Server yang diaudit | `npx vite preview --port 4173 --strictPort` → `http://localhost:4173/` |
-| Versi Node / npm | Node v24.21.0 / npm 11.19.0 |
-| Browser | Chrome for Testing 153.0.8010.12 (`chrome-headless-shell`, headless mode) |
-| Lighthouse | 13.9.0 |
-| Mode audit | Lighthouse Navigation, kategori `performance,accessibility,seo` |
-| Profil perangkat | Default Lighthouse mobile emulation + simulated throttling (konfigurasi default Lighthouse, tidak diubah antara before dan after) |
-| Pengaturan lain | Tidak ada override; cache/storage di-reset otomatis oleh Lighthouse setiap run; data dan API (`https://dummyjson.com`) sama untuk semua run |
-| Kondisi sesi | Guest (tanpa token login), locale/identitas sesi sama untuk semua run |
+| Build               | `npm run build` (Vite 8.3.8)                                                                                                                           |
+| Server yang diaudit | `npx vite preview --port 4173 --strictPort` → `http://localhost:4173/`                                                                                 |
+| Versi Node / npm    | Node v24.21.0 / npm 11.19.0                                                                                                                            |
+| Browser             | Chrome for Testing 153.0.8010.12 (`chrome-headless-shell`, headless mode)                                                                              |
+| Lighthouse          | 13.9.0                                                                                                                                                 |
+| Mode audit          | Lighthouse Navigation, kategori `performance,accessibility,seo`                                                                                        |
+| Profil perangkat    | Default Lighthouse mobile emulation + simulated throttling (konfigurasi default Lighthouse, tidak diubah antara before dan after)                      |
+| Pengaturan lain     | Tidak ada override; cache/storage di-reset otomatis oleh Lighthouse setiap run; data dan API (`https://dummyjson.com`) sama untuk semua run            |
+| Kondisi sesi        | Guest (tanpa token login), locale/identitas sesi sama untuk semua run                                                                                  |
 
 ### Perintah reproduksi
 
@@ -53,12 +53,12 @@ Lokasi di repository: `public/performance/evidence/`. Saat dev/preview/deploy, f
 - [before-2.html](public/performance/evidence/before-2.html)
 - [before-3.html](public/performance/evidence/before-3.html)
 
-| Run | Performance | Accessibility | SEO | LCP | CLS | TBT |
-| --- | --- | --- | --- | --- | --- | --- |
-| before-1 | 100 | 95 | 92 | 755.18 ms | 0.0508 | 0 ms |
-| before-2 | 100 | 95 | 92 | 753.06 ms | 0.0508 | 0 ms |
-| before-3 | 100 | 95 | 92 | 753.41 ms | 0.0508 | 0 ms |
-| **Median** | **100** | **95** | **92** | **753.41 ms** | **0.0508** | **0 ms** |
+| Run        | Performance | Accessibility | SEO    | LCP           | CLS        | TBT      |
+| ---------- | ----------- | ------------- | ------ | ------------- | ---------- | -------- |
+| before-1   | 100         | 95            | 92     | 755.18 ms     | 0.0508     | 0 ms     |
+| before-2   | 100         | 95            | 92     | 753.06 ms     | 0.0508     | 0 ms     |
+| before-3   | 100         | 95            | 92     | 753.41 ms     | 0.0508     | 0 ms     |
+| **Median** | **100**     | **95**        | **92** | **753.41 ms** | **0.0508** | **0 ms** |
 
 > Catatan satuan: LCP dan TBT dalam **milidetik (ms)**, CLS berupa rasio tanpa satuan (unitless).
 
@@ -95,10 +95,10 @@ Lokasi di repository: `public/performance/evidence/`. Saat dev/preview/deploy, f
 ```diff
 --- a/src/App.jsx
 +++ b/src/App.jsx
-@@
+
 +import { lazy, Suspense } from 'react'
  import { Outlet, Route, Routes } from 'react-router-dom'
-@@
+
  import HomePage from './pages/HomePage'
 -import LoginPage from './pages/LoginPage'
 -import RegisterPage from './pages/RegisterPage'
@@ -113,18 +113,18 @@ Lokasi di repository: `public/performance/evidence/`. Saat dev/preview/deploy, f
 +const UserDetailPage = lazy(() => import('./pages/UserDetailPage'))
 +const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 +const ChatWidget = lazy(() => import('./components/ChatWidget'))
-@@
+
 -      <Routes>
 +      <Suspense fallback={<LoadingBlock message="Memuat halaman…" />}>
 +        <Routes>
-@@
+
 -      </Routes>
 +        </Routes>
 +      </Suspense>
 
 --- a/src/pages/DashboardPage.jsx
 +++ b/src/pages/DashboardPage.jsx
-@@
+
  import ChatWidget from '../components/ChatWidget'
 -import { Chat } from '@google/genai'
 ```
@@ -137,14 +137,14 @@ Lokasi di repository: `public/performance/evidence/`. Saat dev/preview/deploy, f
 
 ### Bukti ukuran build sebelum vs sesudah
 
-| Artefak | Sebelum | Sesudah | Selisih |
-| --- | --- | --- | --- |
-| Main JS (`index-*.js`) | 439.16 kB (gzip 124.70 kB) | 279.16 kB (gzip 89.02 kB) | **−160.00 kB (−36.4%)**; gzip **−35.68 kB (−28.6%)** |
-| Main CSS (`index-*.css`) | 33.14 kB (gzip 7.39 kB) | 33.01 kB (gzip 7.39 kB) | −0.13 kB |
-| CSS lazy `ChatWidget-*.css` | (masuk main CSS) | 2.11 kB (gzip 0.74 kB) | dipisah dari initial |
-| Chunk lazy baru | — | `LoginPage` 3.26 kB, `RegisterPage` 3.47 kB, `UserDetailPage` 4.16 kB, `DashboardPage` 10.69 kB, `ChatWidget` 2.88 kB, `NotFoundPage` 0.69 kB, `Input` 0.80 kB, `jsx-runtime` 8.78 kB | dimuat saat route terkait dibuka |
-| Lighthouse total byte weight | 263 KiB | 238 KiB | **−25 KiB** |
-| Lighthouse unused JS (estimated) | 72 KiB | 39 KiB | **−33 KiB** |
+| Artefak                          | Sebelum                    | Sesudah                                                                                                                                                                               | Selisih                                              |
+| -------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Main JS (`index-*.js`)           | 439.16 kB (gzip 124.70 kB) | 279.16 kB (gzip 89.02 kB)                                                                                                                                                             | **−160.00 kB (−36.4%)**; gzip **−35.68 kB (−28.6%)** |
+| Main CSS (`index-*.css`)         | 33.14 kB (gzip 7.39 kB)    | 33.01 kB (gzip 7.39 kB)                                                                                                                                                               | −0.13 kB                                             |
+| CSS lazy `ChatWidget-*.css`      | (masuk main CSS)           | 2.11 kB (gzip 0.74 kB)                                                                                                                                                                | dipisah dari initial                                 |
+| Chunk lazy baru                  | —                          | `LoginPage` 3.26 kB, `RegisterPage` 3.47 kB, `UserDetailPage` 4.16 kB, `DashboardPage` 10.69 kB, `ChatWidget` 2.88 kB, `NotFoundPage` 0.69 kB, `Input` 0.80 kB, `jsx-runtime` 8.78 kB | dimuat saat route terkait dibuka                     |
+| Lighthouse total byte weight     | 263 KiB                    | 238 KiB                                                                                                                                                                               | **−25 KiB**                                          |
+| Lighthouse unused JS (estimated) | 72 KiB                     | 39 KiB                                                                                                                                                                                | **−33 KiB**                                          |
 
 > Catatan: `npm run build` sesudah optimasi menghasilkan nama file ber-hash baru (`index-*.js`) sesuai standar Vite.
 
@@ -158,20 +158,20 @@ Laporan HTML:
 - [after-2.html](public/performance/evidence/after-2.html)
 - [after-3.html](public/performance/evidence/after-3.html)
 
-| Run | Performance | Accessibility | SEO | LCP | CLS | TBT |
-| --- | --- | --- | --- | --- | --- | --- |
-| after-1 | 100 | 95 | 92 | 756.30 ms | 0.0508 | 1 ms |
-| after-2 | 100 | 95 | 92 | 753.20 ms | 0.0508 | 0 ms |
-| after-3 | 100 | 95 | 92 | 752.90 ms | 0.0508 | 0 ms |
-| **Median** | **100** | **95** | **92** | **753.20 ms** | **0.0508** | **0 ms** |
+| Run        | Performance | Accessibility | SEO    | LCP           | CLS        | TBT      |
+| ---------- | ----------- | ------------- | ------ | ------------- | ---------- | -------- |
+| after-1    | 100         | 95            | 92     | 756.30 ms     | 0.0508     | 1 ms     |
+| after-2    | 100         | 95            | 92     | 753.20 ms     | 0.0508     | 0 ms     |
+| after-3    | 100         | 95            | 92     | 752.90 ms     | 0.0508     | 0 ms     |
+| **Median** | **100**     | **95**        | **92** | **753.20 ms** | **0.0508** | **0 ms** |
 
 ### Tabel enam hasil (before vs after)
 
-| Metrik | Median Before | Median After | Selisih (After − Before) |
-| --- | --- | --- | --- |
-| LCP | 753.41 ms | 753.20 ms | **−0.21 ms** (membaik tipis) |
-| CLS | 0.0508 | 0.0508 | **0** |
-| TBT | 0 ms | 0 ms | **0 ms** |
+| Metrik | Median Before | Median After | Selisih (After − Before)     |
+| ------ | ------------- | ------------ | ---------------------------- |
+| LCP    | 753.41 ms     | 753.20 ms    | **−0.21 ms** (membaik tipis) |
+| CLS    | 0.0508        | 0.0508       | **0**                        |
+| TBT    | 0 ms          | 0 ms         | **0 ms**                     |
 
 ### Interpretasi, variasi, dan tradeoff
 
